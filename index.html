@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students Priority — Your Education, Our Priority</title>
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & RESET (BLUE & WHITE)
+       ========================================= */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-navy: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --white: #ffffff;
+      --bg-soft: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(37, 99, 235, 0.1), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-soft {
+      background-color: var(--bg-soft);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--primary-navy);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* =========================================
+       2. BUTTONS
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 1.5px solid var(--primary-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-white:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      min-height: 38px;
+    }
+
+    /* =========================================
+       3. NAVIGATION BAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary-navy);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-navy));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: var(--primary-navy);
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 24px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* =========================================
+       4. HERO SECTION (HOME)
+       ========================================= */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      color: var(--white);
+      padding: 76px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -120px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+    }
+
+    .hero-card h3 {
+      color: var(--primary-navy);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .quick-feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .quick-feature:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-feature:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateX(4px);
+    }
+
+    .qf-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .qf-text strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--primary-navy);
+    }
+
+    .qf-text span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       5. AI STUDY ASSISTANT
+       ========================================= */
+    .ai-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .ai-info-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ai-info-card h3 {
+      color: var(--primary-navy);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .ai-info-card p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--white);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .chat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      height: 440px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--primary-navy);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #f8fafc;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--primary);
+    }
+
+    /* =========================================
+       6. FILTER BAR & PDF NOTES
+       ========================================= */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+      background: var(--white);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .note-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .subject-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .note-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .note-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary-navy);
+      margin-bottom: 8px;
+    }
+
+    .note-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .note-actions .btn {
+      flex: 1;
+    }
+
+    /* =========================================
+       7. IMPORTANT QUESTIONS (ACCORDION)
+       ========================================= */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    .q-header:hover {
+      background: var(--primary-light);
+    }
+
+    .q-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .priority-badge {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--primary-navy);
+    }
+
+    .q-toggle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-answer {
+      display: none;
+      padding: 0 22px 20px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #fcfdff;
+      padding-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    .q-card.open .q-answer {
+      display: block;
+    }
+
+    /* =========================================
+       8. MCQ PRACTICE ENGINE
+       ========================================= */
+    .mcq-container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mcq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--primary-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      transition: width 0.3s ease;
+    }
+
+    .mcq-question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .mcq-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-navy);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .mcq-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .score-screen {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 4px solid var(--primary);
+      color: var(--primary-navy);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    /* =========================================
+       9. CONTACT SECTION
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: linear-gradient(145deg, var(--primary-navy), var(--primary));
+      color: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+    }
+
+    .contact-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .contact-item span {
+      font-size: 1.2rem;
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary-navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    /* =========================================
+       10. FOOTER
+       ========================================= */
+    footer {
+      background: var(--primary-navy);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 46px 0 26px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* =========================================
+       11. MODALS (LOGIN / SIGNUP & PDF PREVIEW)
+       ========================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.modal-lg {
+      max-width: 680px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--primary-light);
+      padding: 4px;
+      border-radius: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      background: var(--primary-navy);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      font-weight: 500;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================= */
+    @media (max-width: 960px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .ai-wrapper,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 58px 0;
+      }
+
+      .hero {
+        padding: 54px 0 64px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .mcq-container,
+      .contact-form-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================
+       HEADER & NAVIGATION
+       ======================================= -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span>Students Priority</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#ai-assistant">AI Assistant</a></li>
+        <li><a href="#pdf-notes">PDF Notes</a></li>
+        <li><a href="#important-questions">Important Questions</a></li>
+        <li><a href="#mcq-practice">MCQ Practice</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div id="userPill" class="user-pill">
+          <span id="userGreeting">Hi, Student</span>
+          <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
+        </div>
+        <div id="authButtons" style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Login</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">Sign Up</button>
+        </div>
+      </div>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="closeMobileMenu()">Home</a>
+      <a href="#ai-assistant" onclick="closeMobileMenu()">AI Study Assistant</a>
+      <a href="#pdf-notes" onclick="closeMobileMenu()">PDF Notes</a>
+      <a href="#important-questions" onclick="closeMobileMenu()">Important Questions</a>
+      <a href="#mcq-practice" onclick="closeMobileMenu()">MCQ Practice</a>
+      <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+      <div id="mobileAuthRow" style="display:flex; gap:10px; padding-top:8px;">
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openAuthModal('login'); closeMobileMenu();">Login</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openAuthModal('signup'); closeMobileMenu();">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================
+         1. HOME PAGE / HERO SECTION
+         ======================================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tagline">✨ Your Education, Our Priority.</div>
+          <h1>Smart Study Tools Built for Every Student.</h1>
+          <p>
+            Access organized PDF notes, exam-favorite important questions, instant MCQ practice quizzes,
+            and a 24/7 AI Study Assistant—all in one distraction-free learning hub.
+          </p>
+          <div class="hero-cta">
+            <a href="#pdf-notes" class="btn btn-white">📄 Explore PDF Notes</a>
+            <a href="#ai-assistant" class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.45);">🤖 Ask AI Assistant</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>100+</strong>
+              <span>Study Notes</span>
+            </div>
+            <div class="stat-box">
+              <strong>500+</strong>
+              <span>Practice MCQs</span>
+            </div>
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span>AI Doubt Solver</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Quick Study Shortcuts</h3>
+          <a href="#ai-assistant" class="quick-feature">
+            <div class="qf-icon">🤖</div>
+            <div class="qf-text">
+              <strong>AI Study Assistant</strong>
+              <span>Get instant explanations & exam tips</span>
+            </div>
+          </a>
+          <a href="#pdf-notes" class="quick-feature">
+            <div class="qf-icon">📚</div>
+            <div class="qf-text">
+              <strong>PDF Notes Library</strong>
+              <span>Read & save clean revision sheets</span>
+            </div>
+          </a>
+          <a href="#important-questions" class="quick-feature">
+            <div class="qf-icon">⭐</div>
+            <div class="qf-text">
+              <strong>Important Questions</strong>
+              <span>High-priority Q&A for exams</span>
+            </div>
+          </a>
+          <a href="#mcq-practice" class="quick-feature">
+            <div class="qf-icon">✅</div>
+            <div class="qf-text">
+              <strong>MCQ Practice Quiz</strong>
+              <span>Test your speed & accuracy</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================
+         2. AI STUDY ASSISTANT SECTION
+         ======================================= -->
+    <section id="ai-assistant" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🤖 Smart Learning Companion</span>
+          <h2 class="section-title">AI Study Assistant</h2>
+          <p class="section-subtitle">Stuck on a concept? Ask a question or tap a quick topic below to get a clear, student-friendly explanation.</p>
+        </div>
+
+        <div class="ai-wrapper">
+          <div class="ai-info-card">
+            <div>
+              <h3>How can I help you today?</h3>
+              <p>Try clicking one of these popular study prompts or type your own question in the chat window.</p>
+              <div class="prompt-chips">
+                <button class="chip" onclick="sendQuickPrompt('Explain Photosynthesis simply')">Explain Photosynthesis</button>
+                <button class="chip" onclick="sendQuickPrompt('Summarize Newton\'s 3 Laws')">Newton's 3 Laws</button>
+                <button class="chip" onclick="sendQuickPrompt('What is the Quadratic Formula?')">Quadratic Formula</button>
+                <button class="chip" onclick="sendQuickPrompt('Give me 5 exam study tips')">5 Exam Study Tips</button>
+                <button class="chip" onclick="sendQuickPrompt('Explain HTML and CSS')">HTML &amp; CSS Basics</button>
+              </div>
+            </div>
+            <p style="font-size:0.85rem; margin: 20px 0 0; color: var(--primary-navy);">
+              💡 Tip: Keep questions short and specific for the fastest revision notes.
+            </p>
+          </div>
+
+          <div class="chat-box">
+            <div class="chat-header">
+              <div class="chat-status">
+                <span class="status-dot"></span>
+                Students Priority AI Tutor
+              </div>
+              <button class="btn btn-sm" style="color:#fff; background:rgba(255,255,255,0.15);" onclick="resetChat()">Clear</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg msg-bot">
+                👋 Hello! I'm your <strong>Students Priority AI Study Assistant</strong>. Ask me about Science, Math, Coding, or Exam Prep!
+              </div>
+            </div>
+            <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+              <input type="text" id="chatInput" placeholder="Ask a study question (e.g., Explain Ohm's Law)..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================
+         3. PDF NOTES SECTION
+         ======================================= -->
+    <section id="pdf-notes" class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">📄 Organized Study Material</span>
+          <h2 class="section-title">PDF Notes Library</h2>
+          <p class="section-subtitle">Browse concise, exam-ready notes by subject. Preview any chapter or save it as a PDF for offline revision.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-tabs" id="notesFilters">
+            <button class="filter-btn active" onclick="filterNotes('All', this)">All</button>
+            <button class="filter-btn" onclick="filterNotes('Mathematics', this)">Mathematics</button>
+            <button class="filter-btn" onclick="filterNotes('Science', this)">Science</button>
+            <button class="filter-btn" onclick="filterNotes('Computer Science', this)">Computer Science</button>
+            <button class="filter-btn" onclick="filterNotes('English', this)">English</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="notesSearch" placeholder="🔍 Search notes by topic..." oninput="renderNotes()" />
+          </div>
+        </div>
+
+        <div class="notes-grid" id="notesGrid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================
+         4. IMPORTANT QUESTIONS SECTION
+         ======================================= -->
+    <section id="important-questions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">⭐ Exam Favorites</span>
+          <h2 class="section-title">Important Questions &amp; Answers</h2>
+          <p class="section-subtitle">Frequently asked questions curated for quick last-minute revision. Click any question to reveal the model answer.</p>
+        </div>
+
+        <div class="controls-bar" style="justify-content:center;">
+          <div class="filter-tabs" id="questionFilters">
+            <button class="filter-btn active" onclick="filterQuestions('All', this)">All Subjects</button>
+            <button class="filter-btn" onclick="filterQuestions('Science', this)">Science</button>
+            <button class="filter-btn" onclick="filterQuestions('Mathematics', this)">Mathematics</button>
+            <button class="filter-btn" onclick="filterQuestions('Computer Science', this)">Computer Science</button>
+          </div>
+        </div>
+
+        <div class="questions-list" id="questionsList"></div>
+      </div>
+    </section>
+
+    <!-- =======================================
+         5. MCQ PRACTICE SECTION
+         ======================================= -->
+    <section id="mcq-practice" class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">✅ Interactive Test</span>
+          <h2 class="section-title">MCQ Practice Quiz</h2>
+          <p class="section-subtitle">Challenge yourself with instant feedback and explanations after every question.</p>
+        </div>
+
+        <div class="mcq-container">
+          <div id="quizBody">
+            <div class="mcq-top">
+              <span id="mcqProgressText">Question 1 of 5</span>
+              <span id="mcqScoreText">Score: 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="mcq-question" id="mcqQuestion">Loading question...</div>
+            <div class="options-list" id="mcqOptions"></div>
+            <div class="mcq-feedback" id="mcqFeedback"></div>
+
+            <div class="mcq-footer">
+              <button class="btn btn-primary" id="nextMcqBtn" onclick="nextQuestion()" style="display:none;">Next Question →</button>
+            </div>
+          </div>
+
+          <div class="score-screen" id="scoreScreen">
+            <div class="score-circle" id="finalScoreCircle">5/5</div>
+            <h3 style="color:var(--primary-navy); font-size:1.5rem; margin-bottom:8px;">Quiz Completed!</h3>
+            <p id="scoreMessage" style="color:var(--text-muted); margin-bottom:22px;">Great job practicing today.</p>
+            <button class="btn btn-primary" onclick="restartQuiz()">🔄 Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================
+         6. CONTACT PAGE / SECTION
+         ======================================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">📬 Get In Touch</span>
+          <h2 class="section-title">Contact Students Priority</h2>
+          <p class="section-subtitle">Have a subject request, feedback, or question? Send us a message and our team will respond promptly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>We're Here to Help Students Succeed</h3>
+            <p>Your Education, Our Priority. Reach out anytime for study resources or platform support.</p>
+            <div class="contact-item">
+              <span>📧</span>
+              <div>
+                <strong>Email Support</strong><br />
+                support@studentspriority.edu
+              </div>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <div>
+                <strong>Student Helpline</strong><br />
+                Mon – Sat, 9:00 AM – 6:00 PM
+              </div>
+            </div>
+            <div class="contact-item">
+              <span>📍</span>
+              <div>
+                <strong>Campus Hub</strong><br />
+                Academic Learning Center, India
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form-card" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="student@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactTopic">Topic</label>
+              <select id="contactTopic">
+                <option value="Request PDF Notes">Request PDF Notes</option>
+                <option value="Report a Question">Report a Question</option>
+                <option value="General Feedback">General Feedback</option>
+                <option value="Account Help">Account Help</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================
+       FOOTER
+       ======================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size:1.2rem; color:#fff;">🎓 Students Priority</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">Your Education, Our Priority.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#ai-assistant">AI Assistant</a>
+          <a href="#pdf-notes">PDF Notes</a>
+          <a href="#important-questions">Important Questions</a>
+          <a href="#mcq-practice">MCQ Practice</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="yearSpan"></span> Students Priority. Built for learners everywhere.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================
+       STUDENT LOGIN / SIGNUP MODAL
+       ======================================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">✕</button>
+      <h2 style="color:var(--primary-navy); font-size:1.4rem;">Student Portal</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem;">Access your personalized learning dashboard.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Student Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required minlength="4" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login to Account</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" style="display:none;" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="e.g., Aarav Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="signupGrade">Class / Stream</label>
+          <select id="signupGrade">
+            <option>High School (Class 9–10)</option>
+            <option>Senior Secondary (Class 11–12)</option>
+            <option>Undergraduate / College</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" placeholder="Minimum 4 characters" required minlength="4" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Student Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================
+       PDF NOTES PREVIEW MODAL
+       ======================================= -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" onclick="closeNoteModal()" aria-label="Close">✕</button>
+      <span class="subject-tag" id="modalNoteSubject">Subject</span>
+      <h2 id="modalNoteTitle" style="color:var(--primary-navy); margin:10px 0;">Note Title</h2>
+      <div id="modalNoteContent" style="background:var(--bg-soft); padding:18px; border-radius:12px; border:1px solid var(--border); margin-bottom:20px; color:var(--text-dark); white-space:pre-line;"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="downloadCurrentNote()">⬇ Download Text File</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- =======================================
+       JAVASCRIPT INTERACTIVITY
+       ======================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    // =========================================
+    // TOAST HELPER
+    // =========================================
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    // =========================================
+    // MOBILE MENU
+    // =========================================
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburgerBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+    }
+
+    // =========================================
+    // AUTHENTICATION (LOGIN & SIGNUP)
+    // =========================================
+    const authModal = document.getElementById("authModal");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+
+    function openAuthModal(mode = "login") {
+      switchAuthTab(mode);
+      authModal.classList.add("open");
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove("open");
+    }
+
+    function switchAuthTab(mode) {
+      if (mode === "login") {
+        loginForm.style.display = "block";
+        signupForm.style.display = "none";
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+      } else {
+        loginForm.style.display = "none";
+        signupForm.style.display = "block";
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+      }
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const grade = document.getElementById("signupGrade").value;
+
+      const user = { name, email, grade };
+      localStorage.setItem("sp_student", JSON.stringify(user));
+      updateAuthUI();
+      closeAuthModal();
+      showToast(`Welcome to Students Priority, ${name}!`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const saved = JSON.parse(localStorage.getItem("sp_student") || "null");
+      const name = saved && saved.email === email ? saved.name : email.split("@")[0];
+
+      localStorage.setItem("sp_student", JSON.stringify({ name, email }));
+      updateAuthUI();
+      closeAuthModal();
+      showToast(`Logged in as ${name}`);
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("sp_student");
+      updateAuthUI();
+      showToast("You have logged out.");
+    }
+
+    function updateAuthUI() {
+      const user = JSON.parse(localStorage.getItem("sp_student") || "null");
+      const userPill = document.getElementById("userPill");
+      const authButtons = document.getElementById("authButtons");
+      const mobileAuthRow = document.getElementById("mobileAuthRow");
+
+      if (user) {
+        document.getElementById("userGreeting").textContent = `Hi, ${user.name}`;
+        userPill.style.display = "flex";
+        authButtons.style.display = "none";
+        mobileAuthRow.innerHTML = `<button class="btn btn-outline btn-sm" style="flex:1;" onclick="logoutUser(); closeMobileMenu();">Logout (${user.name})</button>`;
+      } else {
+        userPill.style.display = "none";
+        authButtons.style.display = "flex";
+        mobileAuthRow.innerHTML = `
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openAuthModal('login'); closeMobileMenu();">Login</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openAuthModal('signup'); closeMobileMenu();">Sign Up</button>
+        `;
+      }
+    }
+    updateAuthUI();
+
+    // =========================================
+    // AI STUDY ASSISTANT
+    // =========================================
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+
+    const aiKnowledgeBase = [
+      {
+        keywords: ["photosynthesis", "plant", "chlorophyll"],
+        reply: "🌱 <strong>Photosynthesis</strong> is the process where green plants use sunlight, water (H₂O), and carbon dioxide (CO₂) to make glucose (food) and release oxygen (O₂).\n\nEquation: 6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ + 6O₂."
+      },
+      {
+        keywords: ["newton", "laws", "motion", "force"],
+        reply: "🚀 <strong>Newton's 3 Laws of Motion:</strong>\n1) <strong>Inertia:</strong> An object stays at rest or uniform motion unless acted on by an external force.\n2) <strong>F = m × a:</strong> Force equals mass times acceleration.\n3) <strong>Action-Reaction:</strong> Every action has an equal and opposite reaction."
+      },
+      {
+        keywords: ["quadratic", "formula", "equation"],
+        reply: "📐 <strong>Quadratic Formula:</strong> For ax² + bx + c = 0, the roots are:\n\n<strong>x = (-b ± √(b² - 4ac)) / 2a</strong>\n\nTip: (b² - 4ac) is the discriminant—if it's > 0, you get 2 real roots!"
+      },
+      {
+        keywords: ["study", "tips", "exam", "prepare"],
+        reply: "🎯 <strong>5 Proven Exam Study Tips:</strong>\n1) Use the Pomodoro method (25 min study, 5 min break).\n2) Practice active recall using our MCQ quiz.\n3) Revise Important Questions first.\n4) Teach concepts aloud in simple words.\n5) Sleep 7–8 hours before exam day."
+      },
+      {
+        keywords: ["html", "css", "web", "coding"],
+        reply: "💻 <strong>HTML & CSS Basics:</strong>\n• <strong>HTML</strong> gives structure to a webpage (headings, paragraphs, buttons).\n• <strong>CSS</strong> styles the page (colors, spacing, mobile layout).\n• <strong>JavaScript</strong> adds interactivity (quizzes, forms, animations)."
+      },
+      {
+        keywords: ["ohm", "voltage", "current", "resistance"],
+        reply: "⚡ <strong>Ohm's Law:</strong> The current (I) flowing through a conductor is directly proportional to voltage (V) at constant temperature.\n\nFormula: <strong>V = I × R</strong> (where R is Resistance in Ohms)."
+      }
+    ];
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+      div.innerHTML = text.replace(/\n/g, "<br>");
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      for (const item of aiKnowledgeBase) {
+        if (item.keywords.some(k => q.includes(k))) {
+          return item.reply;
+        }
+      }
+      return `Great question about <strong>"${query}"</strong>! Here is a quick study approach:\n1) Break the topic into key definitions and formulas.\n2) Check our <strong>PDF Notes</strong> section for chapter summaries.\n3) Test yourself using the <strong>MCQ Practice</strong> quiz below.`;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, "user");
+      chatInput.value = "";
+
+      setTimeout(() => {
+        appendMessage(getBotReply(text), "bot");
+      }, 450);
+    }
+
+    function sendQuickPrompt(promptText) {
+      appendMessage(promptText, "user");
+      setTimeout(() => {
+        appendMessage(getBotReply(promptText), "bot");
+      }, 400);
+    }
+
+    function resetChat() {
+      chatMessages.innerHTML = `
+        <div class="msg msg-bot">
+          👋 Chat cleared! Ask me any study question whenever you're ready.
+        </div>
+      `;
+    }
+
+    // =========================================
+    // PDF NOTES DATA & RENDERING
+    // =========================================
+    const notesData = [
+      {
+        id: 1,
+        subject: "Mathematics",
+        title: "Algebra & Quadratic Equations",
+        pages: "12 Pages • PDF",
+        desc: "Complete formulas, factoring shortcuts, discriminant rules, and solved examples.",
+        content: "CHAPTER: ALGEBRA & QUADRATIC EQUATIONS\n\n1. Standard Form: ax² + bx + c = 0 (a ≠ 0)\n2. Quadratic Formula: x = (-b ± √(b² - 4ac)) / 2a\n3. Sum of Roots: α + β = -b/a\n4. Product of Roots: α × β = c/a\n\nKey Tip: Always check the discriminant D = b² - 4ac before solving to know if roots are real or imaginary."
+      },
+      {
+        id: 2,
+        subject: "Science",
+        title: "Laws of Motion & Gravitation",
+        pages: "15 Pages • PDF",
+        desc: "Clear breakdown of Newton's laws, momentum conservation, and free-fall numericals.",
+        content: "CHAPTER: LAWS OF MOTION\n\n1. First Law (Inertia): Objects resist changes in state of rest or motion.\n2. Second Law: F = ma (SI Unit: Newton).\n3. Third Law: Action and reaction forces act on two different bodies.\n4. Momentum (p) = mass × velocity."
+      },
+      {
+        id: 3,
+        subject: "Computer Science",
+        title: "HTML5, CSS3 & Web Basics",
+        pages: "10 Pages • PDF",
+        desc: "Beginner guide to semantic tags, Flexbox layouts, and responsive design principles.",
+        content: "CHAPTER: MODERN WEB DESIGN\n\n1. Semantic HTML: Use <header>, <nav>, <main>, <section>, and <footer>.\n2. CSS Flexbox: display: flex; justify-content: space-between; align-items: center;\n3. Responsive Design: Use @media (max-width: 768px) for mobile screens."
+      },
+      {
+        id: 4,
+        subject: "English",
+        title: "Essay & Formal Letter Writing",
+        pages: "8 Pages • PDF",
+        desc: "High-scoring structures, transition words, and sample formats for board exams.",
+        content: "CHAPTER: WRITING SKILLS\n\n1. Essay Structure: Hook + Thesis Statement → 2-3 Body Paragraphs → Strong Conclusion.\n2. Formal Letter Format: Sender Address → Date → Receiver Address → Subject → Salutation → Body → Sign-off."
+      },
+      {
+        id: 5,
+        subject: "Science",
+        title: "Chemical Reactions & Acids",
+        pages: "14 Pages • PDF",
+        desc: "Balancing equations, pH scale summary, and real-life examples of neutralization.",
+        content: "CHAPTER: CHEMICAL REACTIONS\n\n1. Types: Combination, Decomposition, Displacement, Double Displacement.\n2. pH Scale: 0–6 (Acidic), 7 (Neutral), 8–14 (Basic).\n3. Acid + Base → Salt + Water."
+      },
+      {
+        id: 6,
+        subject: "Mathematics",
+        title: "Trigonometry Formula Sheet",
+        pages: "9 Pages • PDF",
+        desc: "All sin/cos/tan ratios, standard angles table, and fundamental identities.",
+        content: "CHAPTER: TRIGONOMETRY\n\n1. Basic Identities:\n   • sin²θ + cos²θ = 1\n   • 1 + tan²θ = sec²θ\n   • 1 + cot²θ = cosec²θ\n2. Standard Values: sin(30°) = 1/2, cos(60°) = 1/2, tan(45°) = 1."
+      }
+    ];
+
+    let activeNoteSubject = "All";
+    let currentOpenedNote = null;
+
+    function filterNotes(subject, btn) {
+      activeNoteSubject = subject;
+      document.querySelectorAll("#notesFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const searchTerm = document.getElementById("notesSearch").value.toLowerCase();
+      const grid = document.getElementById("notesGrid");
+
+      const filtered = notesData.filter(note => {
+        const matchSubject = activeNoteSubject === "All" || note.subject === activeNoteSubject;
+        const matchSearch = note.title.toLowerCase().includes(searchTerm) || note.desc.toLowerCase().includes(searchTerm);
+        return matchSubject && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No notes found matching your search.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(note => `
+        <article class="note-card">
+          <div>
+            <div class="note-top">
+              <span class="subject-tag">${note.subject}</span>
+              <span class="note-meta">${note.pages}</span>
+            </div>
+            <h3>${note.title}</h3>
+            <p>${note.desc}</p>
+          </div>
+          <div class="note-actions">
+            <button class="btn btn-outline btn-sm" onclick="openNoteModal(${note.id})">👁 Preview</button>
+            <button class="btn btn-primary btn-sm" onclick="openNoteModal(${note.id})">⬇ Save PDF</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openNoteModal(id) {
+      const note = notesData.find(n => n.id === id);
+      if (!note) return;
+      currentOpenedNote = note;
+      document.getElementById("modalNoteSubject").textContent = note.subject;
+      document.getElementById("modalNoteTitle").textContent = note.title;
+      document.getElementById("modalNoteContent").textContent = note.content;
+      document.getElementById("noteModal").classList.add("open");
+    }
+
+    function closeNoteModal() {
+      document.getElementById("noteModal").classList.remove("open");
+    }
+
+    function downloadCurrentNote() {
+      if (!currentOpenedNote) return;
+      const blob = new Blob([`${currentOpenedNote.title}\nSubject: ${currentOpenedNote.subject}\n\n${currentOpenedNote.content}`], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentOpenedNote.title.replace(/\s+/g, "_")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Notes downloaded successfully!");
+    }
+
+    renderNotes();
+
+    // =========================================
+    // IMPORTANT QUESTIONS DATA & ACCORDION
+    // =========================================
+    const questionsData = [
+      {
+        subject: "Science",
+        priority: "High Priority",
+        question: "Why is the sky blue during the day?",
+        answer: "Sunlight consists of multiple colors. Blue light has a shorter wavelength and scatters much more than red light when hitting tiny gas molecules in Earth's atmosphere (Rayleigh scattering)."
+      },
+      {
+        subject: "Mathematics",
+        priority: "Exam Favorite",
+        question: "How do you find the nature of roots in a quadratic equation?",
+        answer: "Calculate the Discriminant D = b² - 4ac. If D > 0, there are two distinct real roots; if D = 0, two equal real roots; if D < 0, no real roots."
+      },
+      {
+        subject: "Computer Science",
+        priority: "High Priority",
+        question: "What is the difference between RAM and ROM?",
+        answer: "RAM (Random Access Memory) is temporary, volatile memory used while programs run. ROM (Read-Only Memory) is permanent, non-volatile memory storing essential startup instructions."
+      },
+      {
+        subject: "Science",
+        priority: "Important",
+        question: "State the law of conservation of energy.",
+        answer: "Energy can neither be created nor destroyed; it can only be transformed from one form to another, keeping total energy in an isolated system constant."
+      },
+      {
+        subject: "Mathematics",
+        priority: "Exam Favorite",
+        question: "State the Pythagoras Theorem and its converse.",
+        answer: "In a right-angled triangle, the square of the hypotenuse equals the sum of squares of the other two sides: a² + b² = c². Conversely, if a² + b² = c², the angle opposite side c is 90°."
+      }
+    ];
+
+    let activeQuestionSubject = "All";
+
+    function filterQuestions(subject, btn) {
+      activeQuestionSubject = subject;
+      document.querySelectorAll("#questionFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      const filtered = questionsData.filter(q => activeQuestionSubject === "All" || q.subject === activeQuestionSubject);
+
+      list.innerHTML = filtered.map((item, idx) => `
+        <div class="q-card" id="qCard-${idx}">
+          <button class="q-header" onclick="toggleQuestion(${idx})">
+            <div class="q-title-wrap">
+              <div class="q-badges">
+                <span class="subject-tag">${item.subject}</span>
+                <span class="priority-badge">${item.priority}</span>
+              </div>
+              <span class="q-text">${item.question}</span>
+            </div>
+            <span class="q-toggle" id="qToggle-${idx}">Show Answer +</span>
+          </button>
+          <div class="q-answer">
+            <strong>Model Answer:</strong> ${item.answer}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleQuestion(idx) {
+      const card = document.getElementById(`qCard-${idx}`);
+      const label = document.getElementById(`qToggle-${idx}`);
+      const isOpen = card.classList.toggle("open");
+      label.textContent = isOpen ? "Hide Answer −" : "Show Answer +";
+    }
+
+    renderQuestions();
+
+    // =========================================
+    // MCQ PRACTICE QUIZ ENGINE
+    // =========================================
+    const mcqData = [
+      {
+        question: "1. What is the SI unit of Electric Current?",
+        options: ["Volt", "Ampere", "Ohm", "Watt"],
+        correct: 1,
+        explanation: "Electric current is measured in Amperes (A), named after André-Marie Ampère."
+      },
+      {
+        question: "2. What is the value of sin²(30°) + cos²(30°)?",
+        options: ["0", "0.5", "1", "2"],
+        correct: 2,
+        explanation: "By the fundamental identity sin²θ + cos²θ = 1 for any angle θ."
+      },
+      {
+        question: "3. Which HTML tag is used to create a clickable link?",
+        options: ["<link>", "<a>", "<href>", "<url>"],
+        correct: 1,
+        explanation: "The <a> (anchor) tag defines a hyperlink using the href attribute."
+      },
+      {
+        question: "4. Which gas is released during photosynthesis?",
+        options: ["Carbon Dioxide", "Nitrogen", "Oxygen", "Hydrogen"],
+        correct: 2,
+        explanation: "Plants take in CO₂ and release Oxygen (O₂) as a byproduct."
+      },
+      {
+        question: "5. If 3x + 7 = 22, what is the value of x?",
+        options: ["3", "4", "5", "6"],
+        correct: 2,
+        explanation: "3x = 22 - 7 = 15, so x = 15 / 3 = 5."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      const q = mcqData[currentQ];
+      document.getElementById("mcqProgressText").textContent = `Question ${currentQ + 1} of ${mcqData.length}`;
+      document.getElementById("mcqScoreText").textContent = `Score: ${score}`;
+      document.getElementById("progressFill").style.width = `${((currentQ + 1) / mcqData.length) * 100}%`;
+      document.getElementById("mcqQuestion").textContent = q.question;
+      document.getElementById("mcqFeedback").style.display = "none";
+      document.getElementById("nextMcqBtn").style.display = "none";
+
+      const optionsEl = document.getElementById("mcqOptions");
+      optionsEl.innerHTML = q.options.map((opt, index) => `
+        <button class="option-btn" onclick="selectOption(${index}, this)">${opt}</button>
+      `).join("");
+    }
+
+    function selectOption(selectedIdx, btn) {
+      if (answered) return;
+      answered = true;
+
+      const q = mcqData[currentQ];
+      const allBtns = document.querySelectorAll("#mcqOptions .option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === q.correct) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        allBtns[q.correct].classList.add("correct");
+      }
+
+      document.getElementById("mcqScoreText").textContent = `Score: ${score}`;
+      const feedback = document.getElementById("mcqFeedback");
+      feedback.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+      feedback.style.display = "block";
+
+      const nextBtn = document.getElementById("nextMcqBtn");
+      nextBtn.textContent = currentQ === mcqData.length - 1 ? "View Final Score →" : "Next Question →";
+      nextBtn.style.display = "inline-flex";
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < mcqData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quizBody").style.display = "none";
+        document.getElementById("scoreScreen").style.display = "block";
+        document.getElementById("finalScoreCircle").textContent = `${score}/${mcqData.length}`;
+        const pct = Math.round((score / mcqData.length) * 100);
+        document.getElementById("scoreMessage").textContent =
+          pct >= 80 ? `Awesome! You scored ${pct}%. Keep up the great momentum!` : `You scored ${pct}%. Review the notes and try again!`;
+      }
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById("quizBody").style.display = "block";
+      document.getElementById("scoreScreen").style.display = "none";
+      loadQuestion();
+    }
+
+    loadQuestion();
+
+    // =========================================
+    // CONTACT FORM
+    // =========================================
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      e.target.reset();
+      showToast(`Thank you, ${name}! Your message has been received.`);
+    }
+
+    // Close modals when clicking outside card
+    window.addEventListener("click", (e) => {
+      if (e.target === authModal) closeAuthModal();
+      if (e.target === document.getElementById("noteModal")) closeNoteModal();
+    });
+  </script>
+</body>
+</html>
